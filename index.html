@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b42">
+<meta name="color-scheme" content="light">
 <title>Jupiter Online Services — Fast Broadband in Dhaka</title>
 <meta name="description" content="Reliable broadband in Dhaka from ৳525/month. Free installation, 24/7 support.">
 
@@ -23,6 +25,9 @@
 <meta property="og:description" content="Experience uninterrupted broadband with local support, free installation, and 24/7 help right in Dhaka.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jupiterbd.net/">
+<meta property="og:image" content="https://jupiterbd.net/jupiter-logo-transparent.png">
+<meta property="og:image:alt" content="Jupiter Online Services logo">
+<meta name="twitter:card" content="summary">
 
 <link rel="icon" type="image/png" href="jupiter-logo-transparent.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -304,6 +309,7 @@ header{background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
 <body>
+<a class="skip-to-content" href="#home">Skip to main content / মূল কনটেন্টে যান</a>
 
 <!-- NOTICE BAR -->
 <div class="notice-bar">
@@ -650,6 +656,12 @@ header .logo img{display:block;width:auto;height:76px;max-width:220px;object-fit
 footer .footer-grid img[src="jupiter-logo-transparent.png"]{height:90px!important;max-width:240px;width:auto!important;object-fit:contain;padding:8px!important}
 @media(max-width:1100px){header .logo{min-width:110px}header .logo img{height:64px;max-width:160px}}
 @media(max-width:600px){header .logo{min-width:95px}header .logo img{height:56px;max-width:135px}footer .footer-grid img[src="jupiter-logo-transparent.png"]{height:76px!important;max-width:200px}}
+
+/* Keyboard accessibility */
+.skip-to-content{position:absolute;left:12px;top:-80px;z-index:99999;background:#fff;color:#101b42;padding:12px 16px;border:2px solid #1269da;border-radius:8px;font-weight:700}
+.skip-to-content:focus{top:12px}
+:focus-visible{outline:3px solid #087fc9;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marquee{animation:none;white-space:normal}}
 </style>
 <script>
 function submitNewConnection(event){
