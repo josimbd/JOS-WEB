@@ -265,6 +265,41 @@ header{background:rgba(255,255,255,.97);box-shadow:0 4px 24px rgba(15,44,91,.06)
 @media(max-width:720px){.nav{min-height:70px}.logo img{height:48px}.hero-actions,.portal-links{justify-content:flex-start}.section{padding-top:58px;padding-bottom:58px}}
 @media(prefers-reduced-motion:reduce){.tool-card,.pkg-card,.review-card{transition:none}.tool-card:hover,.pkg-card:hover,.review-card:hover{transform:none}}
 
+
+/* Jupiter Signature — original navy/cyan/violet premium identity */
+:root{--brand:#6437b6;--brand-dark:#101b42;--brand-light:#f0edff;--accent:#008ed0;--accent-dark:#006fae;--bg:#f4f7fc;--text:#13213d;--muted:#5c6981;--border:#e2e8f4;--shadow:0 12px 32px rgba(18,34,75,.07);--shadow-lg:0 24px 58px rgba(18,34,75,.14)}
+body{background:var(--bg)}
+.topbar{background:#0c1532}
+header{background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom:1px solid #e3eaf6}
+.nav{padding:15px 0}
+.menu a{font-weight:700}
+.menu a:hover{color:#087fbc}
+.logo img{height:62px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 15%,rgba(38,183,240,.3),transparent 34%),radial-gradient(ellipse at 10% 95%,rgba(132,88,234,.28),transparent 40%),linear-gradient(120deg,#101b42,#172f65 65%,#174c7c);color:#fff;padding:104px 0 95px}
+.hero:before,.hero:after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(255,255,255,.12);border-radius:50%;width:540px;height:540px;right:-170px;top:-260px}
+.hero:after{width:340px;height:340px;top:auto;bottom:-260px;right:auto;left:-100px}
+.hero-content{position:relative;z-index:1;max-width:900px}
+.hero h1{font-size:clamp(36px,5.2vw,66px);letter-spacing:-.04em;line-height:1.12;text-wrap:balance}
+.hero h1 span{background:linear-gradient(100deg,#70e3ff,#b7a1ff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{color:#d8e8ff;font-size:clamp(16px,1.7vw,20px);max-width:690px}
+.hero .btn-primary{background:#19b9ee;color:#082147;box-shadow:0 12px 30px rgba(12,183,237,.24)}
+.hero .btn-outline{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.6)}
+.hero .btn-outline:hover{background:rgba(255,255,255,.18)}
+.section{padding:86px 0}
+.sec-title h2{letter-spacing:-.035em;color:#172449}
+.sec-title p{max-width:650px;margin:auto}
+.line{height:5px;width:74px;background:linear-gradient(90deg,#11b7ea,#7644d4)}
+.tool-card,.pkg-card,.testi-card{border:1px solid #e4eaf6;box-shadow:var(--shadow);transition:transform .22s ease,box-shadow .22s ease}
+.tool-card:hover,.pkg-card:hover,.testi-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.tool-card{border-radius:24px;text-align:left;padding:32px}
+.tool-card .icon{background:#eaf7ff;border-radius:16px;width:66px;height:66px;display:inline-flex;align-items:center;justify-content:center}
+.btn-primary,.btn-outline{border-radius:12px;padding:13px 24px}
+.btn-primary{background:linear-gradient(110deg,#078dd0,#1869c7);box-shadow:0 8px 20px rgba(0,133,207,.16)}
+.btn-primary:hover{box-shadow:0 14px 28px rgba(0,133,207,.25)}
+.map-container{border-radius:24px;box-shadow:var(--shadow-lg)}
+@media(max-width:767px){.hero{padding:76px 0 70px}.hero h1{font-size:clamp(34px,9vw,48px)}.section{padding:60px 0}.tool-card{padding:24px}.logo img{height:50px}}
+@media(prefers-reduced-motion:reduce){.tool-card,.pkg-card,.testi-card,.btn-primary{transition:none!important}}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
