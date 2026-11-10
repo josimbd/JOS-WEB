@@ -670,7 +670,7 @@ function submitNewConnection(event){
  if(!form.reportValidity())return false;
  const data=new FormData(form);
  const fields=[['Name',data.get('customerName')],['Mobile',data.get('mobile')],['Email',data.get('email')||'Not provided'],['Area',data.get('area')],['Address',data.get('address')],['Package',data.get('package')],['Connection Type',data.get('connectionType')],['Preferred Contact Time',data.get('contactTime')],['Notes',data.get('notes')||'None']];
- const message='JupiterBD New Connection Request\\n'+fields.map(([key,value])=>key+': '+String(value).trim()).join('\\n');
+ const message='JupiterBD New Connection Request\n'+fields.map(([key,value])=>key+': '+String(value).trim()).join('\n');
  const url='https://wa.me/8801944443844?text='+encodeURIComponent(message);
  const opened=window.open(url,'_blank','noopener,noreferrer');
  if(!opened)window.location.href=url;
@@ -844,8 +844,14 @@ function checkCoverage(e){
 var currentPkg = '';
 function openOrder(pkgName) {
     currentPkg = pkgName;
-    document.getElementById('selectedPkgText').textContent = pkgName;
-    openModal('orderModal');
+    const form = document.getElementById('newConnectionForm');
+    const select = form && form.elements.namedItem('package');
+    if (select) {
+        const match = Array.from(select.options).find(option => option.value && (option.value === pkgName || option.value.includes(pkgName) || pkgName.includes(option.value.split(' — ')[0])));
+        if (match) select.value = match.value;
+    }
+    window.location.hash = 'cta';
+    if (form) form.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function openModal(id) {
     document.getElementById(id).classList.add('active');
