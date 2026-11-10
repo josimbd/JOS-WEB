@@ -643,6 +643,13 @@ header{background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom
 <style>
 @media(max-width:560px){#newConnectionForm{grid-template-columns:minmax(0,1fr)!important;padding:14px!important}#newConnectionForm>label{grid-column:1/-1}}
 #newConnectionForm input,#newConnectionForm select,#newConnectionForm textarea{box-sizing:border-box;max-width:100%}
+
+/* Brand logo: prioritize readable, undistorted presentation */
+header .logo{display:flex;align-items:center;flex-shrink:0;min-width:145px}
+header .logo img{display:block;width:auto;height:76px;max-width:220px;object-fit:contain;object-position:left center;image-rendering:auto}
+footer .footer-grid img[src="logo.png"]{height:90px!important;max-width:240px;width:auto!important;object-fit:contain;padding:8px!important}
+@media(max-width:1100px){header .logo{min-width:110px}header .logo img{height:64px;max-width:160px}}
+@media(max-width:600px){header .logo{min-width:95px}header .logo img{height:56px;max-width:135px}footer .footer-grid img[src="logo.png"]{height:76px!important;max-width:200px}}
 </style>
 <script>
 function submitNewConnection(event){
