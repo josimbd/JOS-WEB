@@ -334,6 +334,7 @@ header{background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom
 
 </ul>
 <div class="nav-right">
+<button type="button" class="header-support" onclick="openModal('supportModal')" aria-label="Open customer support form">🛠️ Support / সাপোর্ট</button>
 <div class="lang-switch"><button data-lang="en" class="active">EN</button><button data-lang="bn">বাংলা</button></div>
 <a href="tel:01944443844" class="hotline">01944443844</a>
 <a href="https://erp.jupiterbd.net/" target="_blank" rel="noopener noreferrer" class="btn-outline portal-link" data-i18n="portalNav">Customer Portal</a>
@@ -342,6 +343,7 @@ header{background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom
 </div>
 </div>
 <div class="mobile-menu" id="mm">
+<button type="button" class="mobile-support" onclick="openModal('supportModal');document.getElementById('mm').classList.remove('active')" aria-label="Open customer support form">🛠️ Support / সাপোর্ট</button>
 <a href="#home" data-i18n="home">Home</a><a href="#offers" data-i18n="offers">Offers</a><a href="#packages" data-i18n="pkgs">Packages</a><a href="#referral" data-i18n="referralNav">Refer & Earn</a>
 <!-- মোবাইল মেনুতেও লিংকটি আপডেট করা হয়েছে -->
 
@@ -719,6 +721,8 @@ footer .footer-grid img[src="jupiter-logo-transparent.png"]{height:90px!importan
 @media(max-width:760px){.quick-service-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.service-info{grid-template-columns:1fr}.feedback-mini{flex-wrap:wrap}.feedback-mini a{width:100%;text-align:center}}
 
 .support-box{max-height:min(88vh,760px);overflow-y:auto}.support-box form{display:grid;gap:7px;text-align:left}.support-box form label{font-size:13px;font-weight:700;margin-top:5px}.support-box form input,.support-box form select,.support-box form textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}.support-box form button{margin-top:9px;width:100%}.support-help{font-size:12px;color:#475569;margin-top:12px;line-height:1.5}.support-box .modal-close{cursor:pointer}
+
+.nav-right .header-support{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:9px 12px;border:1px solid var(--accent);border-radius:9px;background:#fff;color:#143a70;font-size:13px;font-weight:800;cursor:pointer}.nav-right .header-support:hover{background:#eef6ff}.mobile-menu .mobile-support{display:block;width:100%;text-align:left;padding:12px 16px;background:transparent;color:inherit;border:0;font:inherit;font-weight:800;cursor:pointer}@media(max-width:760px){.nav-right .header-support{padding:8px 9px;font-size:12px}.nav-right .header-support{display:none}}
 </style>
 <script>
 function submitNewConnection(event){
