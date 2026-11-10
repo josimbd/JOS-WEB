@@ -726,6 +726,10 @@ footer .footer-grid img[src="jupiter-logo-transparent.png"]{height:90px!importan
 
 /* Keep language selection as the last action on the header right. */
 .nav-right .lang-switch{order:99;flex-shrink:0;margin-left:4px}.nav-right .header-support{order:0}.nav-right .hotline{order:1}.nav-right .portal-link{order:2}.nav-right>a[href="#cta"]{order:3}.nav-right .hamburger{order:100}
+
+/* Compact accessible brand carousel: wordmarks, no unverified partnership claim. */
+.brand-section{padding:42px 0 48px;background:#fff;border-top:1px solid #e5eaf2}.brand-section h2{text-align:center;color:#10234b;font-size:30px;line-height:1.25;margin:0}.brand-sub{text-align:center;color:#68768c;font-size:14px;margin:9px 0 22px}.brand-carousel{display:flex;align-items:center;gap:12px}.brand-track{display:flex;align-items:center;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;flex:1;padding:14px 2px}.brand-track::-webkit-scrollbar{display:none}.brand-logo{flex:0 0 150px;min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;scroll-snap-align:center;font-size:23px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}.brand-logo.apnic{color:#6d7885}.brand-logo.alvarion{color:#86ad65;font-size:21px}.brand-logo.threecom{color:#89909c;font-weight:500}.brand-logo.huawei{color:#d82028}.brand-logo.robi{color:#e82936;font-size:29px}.brand-logo.banglalink{color:#f26a21;font-size:20px}.brand-logo.cisco{color:#209cc5;letter-spacing:.1em}.brand-logo.cambium{color:#6d829a;font-size:16px;gap:4px}.brand-logo.cambium small{font-size:10px}.brand-arrow{border:0;background:#e7ebf1;color:#4b5563;width:36px;height:36px;flex-shrink:0;border-radius:50%;font-size:27px;line-height:1;cursor:pointer}.brand-arrow:hover{background:#d1def2}.brand-arrow:focus-visible,.brand-track:focus-visible{outline:3px solid #2688d6;outline-offset:3px}@media(max-width:720px){.brand-section{padding:32px 0}.brand-section h2{font-size:24px}.brand-carousel{gap:5px}.brand-logo{flex-basis:128px;font-size:20px}.brand-arrow{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.brand-track{scroll-behavior:auto}}
 </style>
 <script>
 function submitNewConnection(event){
@@ -741,6 +745,28 @@ function submitNewConnection(event){
  return false;
 }
 </script>
+</div>
+</div>
+</section>
+
+<!-- TECHNOLOGY AND NETWORK BRANDS -->
+<section class="brand-section" id="network-brands" aria-labelledby="brandSectionTitle">
+<div class="container">
+<h2 id="brandSectionTitle" data-i18n="brandSectionTitle">Technology &amp; Network Brands</h2>
+<p class="brand-sub" data-i18n="brandSectionSub">Brands and network technologies associated with our industry.</p>
+<div class="brand-carousel">
+<button class="brand-arrow" type="button" onclick="scrollBrandLogos(-1)" aria-label="Previous brands">‹</button>
+<div class="brand-track" id="brandTrack" tabindex="0" aria-label="Network technology brand names">
+<div class="brand-logo apnic" aria-label="APNIC">◉ APNIC</div>
+<div class="brand-logo alvarion" aria-label="Alvarion">alvarion</div>
+<div class="brand-logo threecom" aria-label="3Com">3Com</div>
+<div class="brand-logo huawei" aria-label="Huawei">HUAWEI</div>
+<div class="brand-logo robi" aria-label="Robi">Robi</div>
+<div class="brand-logo banglalink" aria-label="Banglalink">banglalink</div>
+<div class="brand-logo cisco" aria-label="Cisco">cisco</div>
+<div class="brand-logo cambium" aria-label="Cambium Networks">Cambium <small>Networks</small></div>
+</div>
+<button class="brand-arrow" type="button" onclick="scrollBrandLogos(1)" aria-label="Next brands">›</button>
 </div>
 </div>
 </section>
@@ -869,6 +895,9 @@ T.en.followupLink="Ask for an update";T.bn.followupLink="আবেদনের �
 T.en.networkHelpTitle="📡 Network & Maintenance";T.bn.networkHelpTitle="📡 নেটওয়ার্ক ও রক্ষণাবেক্ষণ";
 T.en.networkHelpDesc="For current outages or maintenance, contact our support team. Verified live network status is not available on this website yet.";T.bn.networkHelpDesc="আপনার এলাকায় সংযোগ সমস্যা বা রক্ষণাবেক্ষণের খবর জানতে সাপোর্ট টিমে যোগাযোগ করুন। এখানে লাইভ নেটওয়ার্ক স্ট্যাটাস এখনও চালু হয়নি।";
 T.en.networkHelpLink="Ask about network status";T.bn.networkHelpLink="নেটওয়ার্কের খবর নিন";
+T.en.brandSectionTitle="Technology & Network Brands";T.bn.brandSectionTitle="নেটওয়ার্ক ও প্রযুক্তি ব্র্যান্ড";
+T.en.brandSectionSub="Brands and network technologies associated with our industry.";T.bn.brandSectionSub="আমাদের শিল্পে ব্যবহৃত নেটওয়ার্ক ও প্রযুক্তির ব্র্যান্ডসমূহ।";
+function scrollBrandLogos(direction){const track=document.getElementById('brandTrack');if(track)track.scrollBy({left:direction*340,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
 function setLang(l){
 document.documentElement.lang=l;
 document.querySelectorAll('[data-i18n]').forEach(function(e){var k=e.getAttribute('data-i18n');if(T[l][k]!=null)e.innerHTML=T[l][k]});
