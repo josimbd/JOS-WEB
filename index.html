@@ -543,6 +543,7 @@ header{background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom
     </div>
     <div class="bill-form-box">
         <h3 style="font-size:18px; font-weight:800; margin-bottom:15px;" data-i18n="billStep2">Step 2: Submit Info</h3>
+        <p class="payment-clarity">This form opens WhatsApp with your payment details. Payment is not automatically verified or credited here. / এখানে তথ্য পাঠালে WhatsApp খুলবে; স্বয়ংক্রিয়ভাবে বিল পরিশোধ নিশ্চিত হবে না।</p>
         <form onsubmit="submitBill(event)">
             <input type="text" id="bClientId" required data-i18n-placeholder="bClientId" placeholder="Client ID / Code *">
             <input type="text" id="bName" required data-i18n-placeholder="bName" placeholder="Your Name *">
@@ -601,6 +602,7 @@ header{background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom
     <p data-i18n="faqSub">Quick answers to common questions.</p>
     <div class="line"></div>
 </div>
+<div class="faq-search"><label for="faqSearch">Search FAQ / প্রশ্ন খুঁজুন</label><input id="faqSearch" type="search" placeholder="Search questions / প্রশ্ন লিখুন" oninput="filterFAQ()" autocomplete="off"><span id="faqSearchStatus" role="status" aria-live="polite"></span></div>
 <div class="faq-wrap">
     <div class="faq-item">
         <button class="faq-q" data-i18n="faqQ1">What is your backbone capacity?</button>
@@ -699,6 +701,8 @@ footer .footer-grid img[src="jupiter-logo-transparent.png"]{height:90px!importan
 .package-finder{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:16px 18px;margin:0 0 24px;background:#fff;border:1px solid var(--border);border-radius:14px}
 .package-finder>div{flex:1 1 210px}.package-finder p{font-size:13px;color:var(--muted);margin:2px 0 0}.package-finder label{font-size:13px;font-weight:700}.package-finder select{min-width:175px;max-width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:#fff}.package-finder button{padding:10px 15px}.package-finder #packageSuggestion{flex:1 1 100%;margin:0}
 @media(max-width:600px){.package-finder{padding:14px;gap:10px}.package-finder select,.package-finder button{width:100%}}
+
+.faq-search{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 auto 18px;max-width:750px}.faq-search label{font-size:13px;font-weight:700}.faq-search input{flex:1 1 220px;min-width:0;padding:11px 13px;border:1px solid var(--border);border-radius:9px;background:#fff}.faq-search span{font-size:13px;color:var(--muted)}#faq .faq-item[hidden]{display:none!important}.payment-clarity{font-size:13px;line-height:1.5;margin:0 0 12px;color:#475569}
 </style>
 <script>
 function submitNewConnection(event){
@@ -930,6 +934,16 @@ function submitReferral(e) {
     e.target.reset();
 }
 
+function filterFAQ(){
+ const input=document.getElementById('faqSearch'),status=document.getElementById('faqSearchStatus');
+ if(!input)return;
+ const q=input.value.trim().toLocaleLowerCase();let visible=0;
+ document.querySelectorAll('#faq .faq-item').forEach(item=>{
+   const match=!q||item.textContent.toLocaleLowerCase().includes(q);
+   item.hidden=!match;if(match)visible++;
+ });
+ if(status)status.textContent=q?(visible?visible+' result(s) / ফলাফল':'No matching questions / কোনো প্রশ্ন পাওয়া যায়নি'):'';
+}
 /* FAQ Accordion */
 document.querySelectorAll('.faq-q').forEach(function(q){
     q.addEventListener('click', function(){
