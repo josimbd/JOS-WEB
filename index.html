@@ -266,6 +266,7 @@ header{background:rgba(255,255,255,.97);box-shadow:0 4px 24px rgba(15,44,91,.06)
 @media(prefers-reduced-motion:reduce){.tool-card,.pkg-card,.review-card{transition:none}.tool-card:hover,.pkg-card:hover,.review-card:hover{transform:none}}
 
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoZy2Qf+M8m3k=" crossorigin="">
 </head>
 <body>
 
@@ -641,9 +642,13 @@ header{background:rgba(255,255,255,.97);box-shadow:0 4px 24px rgba(15,44,91,.06)
 </form>
 </div>
 </div>
-<div class="map-container" aria-label="Jatrabari Thana service area map">
-<div style="padding:18px 20px;background:#fff;color:#123152"><h3 style="margin:0 0 6px;font-size:20px">Jatrabari Thana — Service Area / যাত্রাবাড়ী থানা</h3><p style="margin:0;font-size:14px">Map shows the wider Jatrabari Thana area, not just our office. Availability at a specific address is confirmed after a request. / মানচিত্রে যাত্রাবাড়ী থানার বিস্তৃত এলাকা দেখানো হয়েছে; নির্দিষ্ট ঠিকানায় সংযোগের সুবিধা আবেদন যাচাইয়ের পর নিশ্চিত করা হবে।</p></div>
-<iframe title="Jatrabari Thana, Dhaka — area map" src="https://maps.google.com/maps?q=Jatrabari%20Thana%2C%20Dhaka%2C%20Bangladesh&t=&z=12&ie=UTF8&iwloc=&output=embed" width="100%" height="430" style="border:0;display:block" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<div class="map-container" aria-label="Jatrabari Thana boundary map">
+<div style="padding:18px 20px;background:#fff;color:#123152">
+<h3 style="margin:0 0 6px;font-size:20px">Jatrabari Thana Boundary / যাত্রাবাড়ী থানার সীমানা</h3>
+<p style="margin:0;font-size:14px">The shaded boundary represents the administrative thana area when available from OpenStreetMap. It does not guarantee JupiterBD network availability at every address. / চিহ্নিত অংশ থানার প্রশাসনিক এলাকা, নিশ্চিত ইন্টারনেট কাভারেজ নয়।</p>
+</div>
+<div id="jatrabariBoundaryMap" role="region" aria-label="Interactive Jatrabari Thana boundary map" style="width:100%;height:460px;background:#e8eef5"></div>
+<p id="jatrabariBoundaryStatus" role="status" style="padding:10px 16px;background:#fff;color:#274263;margin:0">Loading verified administrative boundary / থানার সীমানা লোড হচ্ছে…</p>
 </div>
 </div>
 </section>
@@ -887,5 +892,47 @@ document.getElementById("connectionRequestForm")?.addEventListener("submit",asyn
 });
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onJupiterTurnstileLoaded&render=explicit" async defer></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+ const target=document.getElementById("jatrabariBoundaryMap"),status=document.getElementById("jatrabariBoundaryStatus");
+ if(!target||!window.L)return;
+ const map=L.map(target,{scrollWheelZoom:false}).setView([23.7105,90.434],12);
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+ // OSM administrative boundary is loaded from a real mapped relation, never approximated with a hand-drawn polygon.
+ const query='[out:json][timeout:20];relation["boundary"="administrative"]["name"~"Jatrabari|যাত্রাবাড়ী|যাত্রাবাড়ী",i](23.64,90.36,23.78,90.52);out geom;';
+ fetch("https://overpass.kumi.systems/api/interpreter",{method:"POST",body:new URLSearchParams({data:query})})
+ .then(r=>{if(!r.ok)throw Error("Boundary unavailable");return r.json()})
+ .then(data=>{
+  const relations=(data.elements||[]).filter(x=>x.type==="relation"&&x.members?.length);
+  if(!relations.length)throw Error("No verified Jatrabari administrative boundary found");
+  // Only display a closed outer ring; avoid presenting partial or incorrect geometry as a verified boundary.
+  const rings=[];
+  for(const rel of relations) {
+   const ways=rel.members.filter(m=>m.type==="way"&&m.role==="outer"&&m.geometry?.length>1).map(m=>m.geometry.map(p=>[p.lat,p.lon]));
+   while(ways.length){
+    const ring=ways.shift();let progress=true;
+    while(progress&&ways.length){
+     progress=false;
+     for(let i=0;i<ways.length;i++){
+      const w=ways[i],first=ring[0],last=ring[ring.length-1],eq=(p,q)=>Math.abs(p[0]-q[0])<0.0000001&&Math.abs(p[1]-q[1])<0.0000001;
+      if(eq(last,w[0]))ring.push(...w.slice(1));
+      else if(eq(last,w[w.length-1]))ring.push(...w.slice(0,-1).reverse());
+      else if(eq(first,w[w.length-1]))ring.unshift(...w.slice(0,-1));
+      else if(eq(first,w[0]))ring.unshift(...w.slice(1).reverse());
+      else continue;
+      ways.splice(i,1);progress=true;break;
+     }
+    }
+    if(ring.length>=4&&Math.abs(ring[0][0]-ring[ring.length-1][0])<0.0000001&&Math.abs(ring[0][1]-ring[ring.length-1][1])<0.0000001)rings.push(ring);
+   }
+  }
+  if(!rings.length)throw Error("Complete boundary geometry unavailable");
+  const group=L.featureGroup(rings.map(r=>L.polygon(r,{color:"#8b258e",weight:3,fillColor:"#098ed3",fillOpacity:.18}).addTo(map))).addTo(map);
+  map.fitBounds(group.getBounds().pad(.12));
+  status.textContent="Jatrabari administrative boundary shown (OpenStreetMap). Actual fiber availability must be confirmed for each address. / প্রশাসনিক সীমানা দেখানো হয়েছে; সংযোগের প্রাপ্যতা ঠিকানাভিত্তিক যাচাই করতে হবে।";
+ }).catch(()=>{status.textContent="Verified boundary could not be loaded. Showing Jatrabari area map only; no unverified coverage polygon is displayed. / যাচাইকৃত সীমানা পাওয়া যায়নি; তাই অনুমানভিত্তিক সীমানা দেখানো হচ্ছে না।";});
+})();
+</script>
 </body>
 </html>
