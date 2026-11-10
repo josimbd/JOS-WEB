@@ -653,12 +653,9 @@ header{background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom
 </div>
 </div>
 <div class="map-container" aria-label="Jatrabari Thana boundary map">
-<div style="padding:18px 20px;background:#fff;color:#123152">
-<h3 style="margin:0 0 6px;font-size:20px">Jatrabari Thana Boundary / যাত্রাবাড়ী থানার সীমানা</h3>
-<p style="margin:0;font-size:14px">The shaded boundary represents the administrative thana area when available from OpenStreetMap. It does not guarantee JupiterBD network availability at every address. / চিহ্নিত অংশ থানার প্রশাসনিক এলাকা, নিশ্চিত ইন্টারনেট কাভারেজ নয়।</p>
-</div>
+
 <div id="jatrabariBoundaryMap" role="region" aria-label="Interactive Jatrabari Thana boundary map" style="width:100%;height:460px;background:#e8eef5"></div>
-<p id="jatrabariBoundaryStatus" role="status" style="padding:10px 16px;background:#fff;color:#274263;margin:0">Loading verified administrative boundary / থানার সীমানা লোড হচ্ছে…</p>
+<p id="jatrabariBoundaryStatus" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Loading map</p>
 </div>
 </div>
 </section>
