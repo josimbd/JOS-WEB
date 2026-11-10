@@ -447,6 +447,13 @@ header{background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom
 <div class="container">
 <div class="sec-title"><h2 data-i18n="pkgTitle">Internet Packages</h2><p data-i18n="pkgSub">Choose the plan that fits your needs.</p><div class="line"></div></div>
 
+<div class="package-finder" aria-label="Package recommendation">
+ <div><strong>Find your package / আপনার প্যাকেজ বেছে নিন</strong><p>Choose how you use the internet. / কী কাজে ইন্টারনেট ব্যবহার করেন?</p></div>
+ <label for="packageUse">Usage / ব্যবহার</label>
+ <select id="packageUse"><option value="40">Browsing &amp; study / ব্রাউজিং ও পড়াশোনা</option><option value="60">Streaming &amp; family / ভিডিও ও পরিবার</option><option value="100">Work &amp; gaming / কাজ ও গেমিং</option><option value="150">Many devices / অনেক ডিভাইস</option></select>
+ <button type="button" class="btn-primary" onclick="recommendPackage()">See recommendation / সাজেশন দেখুন</button>
+ <p id="packageSuggestion" role="status" aria-live="polite">Suggested starting point only; choose any package below. / এটি শুধু পরামর্শ, নিচের যেকোনো প্যাকেজ নিতে পারবেন।</p>
+</div>
 <div class="pkg-grid">
     <div class="pkg-card">
         <div class="pkg-name" data-i18n="pkg1">Package 1</div>
@@ -686,6 +693,12 @@ footer .footer-grid img[src="jupiter-logo-transparent.png"]{height:90px!importan
  .hero{padding-top:36px;padding-bottom:32px}
  .sec-title{margin-bottom:18px}
 }
+
+/* Small inline finder without adding another full-height section */
+.package-recommended{outline:3px solid var(--accent);outline-offset:3px}
+.package-finder{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:16px 18px;margin:0 0 24px;background:#fff;border:1px solid var(--border);border-radius:14px}
+.package-finder>div{flex:1 1 210px}.package-finder p{font-size:13px;color:var(--muted);margin:2px 0 0}.package-finder label{font-size:13px;font-weight:700}.package-finder select{min-width:175px;max-width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:#fff}.package-finder button{padding:10px 15px}.package-finder #packageSuggestion{flex:1 1 100%;margin:0}
+@media(max-width:600px){.package-finder{padding:14px;gap:10px}.package-finder select,.package-finder button{width:100%}}
 </style>
 <script>
 function submitNewConnection(event){
@@ -772,22 +785,6 @@ function submitNewConnection(event){
 </div>
 </div>
 
-<!-- ORDER MODAL -->
-<div class="modal-overlay" id="orderModal">
-<div class="modal-box">
-<span class="modal-close" onclick="closeModal('orderModal')">×</span>
-<h3 data-i18n="modalTitle">Order Package</h3>
-<p data-i18n="modalSub">Fill the form below. We will contact you soon.</p>
-<span class="selected-pkg" id="selectedPkgText"></span>
-<form onsubmit="submitOrder(event)">
-<input type="text" id="oName" required data-i18n-placeholder="cName" placeholder="Your Name *">
-<input type="tel" id="oPhone" required data-i18n-placeholder="cPhone" placeholder="Phone Number *">
-<textarea id="oAddress" required data-i18n-placeholder="oAddr" placeholder="Your Full Address *" style="min-height:80px;resize:vertical"></textarea>
-<button type="submit" class="btn-primary" data-i18n="oSubmit">Submit Order via WhatsApp</button>
-</form>
-</div>
-</div>
-
 <!-- SUPPORT TICKET MODAL -->
 <div class="modal-overlay" id="supportModal">
 <div class="modal-box">
@@ -864,6 +861,15 @@ function checkCoverage(e){
     }
 }
 
+function recommendPackage(){
+ const select=document.getElementById('packageUse'),output=document.getElementById('packageSuggestion');
+ if(!select||!output)return;
+ const speed=select.value;
+ const card=Array.from(document.querySelectorAll('#packages .pkg-card')).find(el=>el.querySelector('.pkg-speed')?.textContent.trim().startsWith(speed+'Mbps'));
+ const price=card?.querySelector('.pkg-price')?.textContent.trim()||'';
+ output.textContent='Suggested: '+speed+' Mbps'+(price?' — '+price:'')+' (recommendation only / শুধু পরামর্শ)';
+ if(card){card.scrollIntoView({behavior:'smooth',block:'center'});card.classList.add('package-recommended');setTimeout(()=>card.classList.remove('package-recommended'),2500)}
+}
 /* Modal Logic */
 var currentPkg = '';
 function openOrder(pkgName) {
@@ -871,7 +877,8 @@ function openOrder(pkgName) {
     const form = document.getElementById('newConnectionForm');
     const select = form && form.elements.namedItem('package');
     if (select) {
-        const match = Array.from(select.options).find(option => option.value && (option.value === pkgName || option.value.includes(pkgName) || pkgName.includes(option.value.split(' — ')[0])));
+        const speed = String(pkgName).match(/(40|50|60|70|100|110|130|150)\s*Mbps/i);
+        const match = speed && Array.from(select.options).find(option => option.value.startsWith(speed[1] + ' Mbps'));
         if (match) select.value = match.value;
     }
     window.location.hash = 'cta';
@@ -885,17 +892,6 @@ function closeModal(id) {
     document.getElementById(id).classList.remove('active');
     document.body.style.overflow = '';
 }
-function submitOrder(e) {
-    e.preventDefault();
-    var n = document.getElementById('oName').value;
-    var p = document.getElementById('oPhone').value;
-    var a = document.getElementById('oAddress').value;
-    var text = 'New Order Request:\n\nPackage: ' + currentPkg + '\nName: ' + n + '\nPhone: ' + p + '\nAddress: ' + a;
-    window.open('https://wa.me/8801944443844?text=' + encodeURIComponent(text), '_blank');
-    closeModal('orderModal');
-    e.target.reset();
-}
-
 /* Support Ticket */
 function submitSupport(e) {
     e.preventDefault();
