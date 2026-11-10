@@ -717,6 +717,8 @@ footer .footer-grid img[src="jupiter-logo-transparent.png"]{height:90px!importan
 
 .quick-service-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}.quick-service-bar a,.quick-service-bar button{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px;text-align:center;background:var(--brand-light);border:1px solid var(--border);border-radius:10px;color:var(--brand-dark);font-size:13px;font-weight:800}.quick-service-bar a:hover,.quick-service-bar button:hover{border-color:var(--accent)}.service-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}.service-info>div{padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:#fff}.service-info strong{font-size:14px}.service-info p{font-size:13px;color:var(--muted);margin:5px 0}.service-info a{font-size:13px;color:var(--accent-dark);font-weight:800;text-decoration:underline}.feedback-mini{display:flex;justify-content:space-between;align-items:center;gap:15px;padding-top:14px;padding-bottom:14px;margin-bottom:10px;background:var(--brand-light);border-radius:12px}.feedback-mini strong{font-size:15px}.feedback-mini p{font-size:13px;color:var(--muted)}.feedback-mini a{white-space:nowrap}
 @media(max-width:760px){.quick-service-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.service-info{grid-template-columns:1fr}.feedback-mini{flex-wrap:wrap}.feedback-mini a{width:100%;text-align:center}}
+
+.support-box{max-height:min(88vh,760px);overflow-y:auto}.support-box form{display:grid;gap:7px;text-align:left}.support-box form label{font-size:13px;font-weight:700;margin-top:5px}.support-box form input,.support-box form select,.support-box form textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}.support-box form button{margin-top:9px;width:100%}.support-help{font-size:12px;color:#475569;margin-top:12px;line-height:1.5}.support-box .modal-close{cursor:pointer}
 </style>
 <script>
 function submitNewConnection(event){
@@ -803,18 +805,21 @@ function submitNewConnection(event){
 </div>
 </div>
 
-<!-- SUPPORT TICKET MODAL -->
-<div class="modal-overlay" id="supportModal">
-<div class="modal-box">
-<span class="modal-close" onclick="closeModal('supportModal')">×</span>
-<h3 data-i18n="supModalTitle">Support Ticket</h3>
-<p data-i18n="supModalSub">Describe your issue, and we will fix it ASAP.</p>
-<form onsubmit="submitSupport(event)">
-<input type="text" id="sName" required data-i18n-placeholder="cName" placeholder="Your Name *">
-<input type="tel" id="sPhone" required data-i18n-placeholder="cPhone" placeholder="Phone Number *">
-<textarea id="sIssue" required data-i18n-placeholder="supIssue" placeholder="Describe your issue *" style="min-height:80px;resize:vertical"></textarea>
-<button type="submit" class="btn-primary" data-i18n="supSubmit">Submit Ticket via WhatsApp</button>
+<!-- SUPPORT REQUEST MODAL -->
+<div class="modal-overlay" id="supportModal" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle" aria-describedby="supportModalDesc">
+<div class="modal-box support-box">
+<button type="button" class="modal-close" onclick="closeModal('supportModal')" aria-label="Close support form">×</button>
+<h3 id="supportModalTitle" data-i18n="supModalTitle">Customer Support / গ্রাহক সাপোর্ট</h3>
+<p id="supportModalDesc">Share your issue with our team through WhatsApp. This does not automatically create an ERP ticket. / WhatsApp-এ সমস্যার বিবরণ পাঠান; ERP-তে স্বয়ংক্রিয় Ticket তৈরি হবে না।</p>
+<form id="supportRequestForm" onsubmit="submitSupport(event)">
+<label for="sName">Name / নাম *</label><input type="text" id="sName" name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="Your name / আপনার নাম">
+<label for="sPhone">Mobile / মোবাইল *</label><input type="tel" id="sPhone" name="phone" required inputmode="tel" autocomplete="tel" pattern="(?:\\+?88)?01[3-9][0-9]{8}" title="Valid Bangladesh mobile number" placeholder="01XXXXXXXXX">
+<label for="sCustomerCode">Customer Code / গ্রাহক কোড (optional)</label><input type="text" id="sCustomerCode" maxlength="50" placeholder="Customer Code (optional)">
+<label for="sCategory">Problem type / সমস্যার ধরন *</label><select id="sCategory" required><option value="">Select issue / সমস্যা বেছে নিন</option><option value="No Internet">No Internet / ইন্টারনেট নেই</option><option value="Slow Speed">Slow Speed / গতি কম</option><option value="Frequent Disconnection">Frequent Disconnection / বারবার সংযোগ বিচ্ছিন্ন</option><option value="Billing">Billing / বিল সংক্রান্ত</option><option value="Other">Other / অন্যান্য</option></select>
+<label for="sIssue">Issue details / সমস্যার বিবরণ *</label><textarea id="sIssue" required minlength="10" maxlength="1000" placeholder="Describe your issue / সমস্যার বিস্তারিত লিখুন" style="min-height:95px;resize:vertical"></textarea>
+<button type="submit" class="btn-primary">Continue to WhatsApp / WhatsApp-এ পাঠান</button>
 </form>
+<p class="support-help">Your message must be sent in WhatsApp to reach support. / সাপোর্টে পৌঁছাতে WhatsApp-এ Send চাপতে হবে।</p>
 </div>
 </div>
 
@@ -912,14 +917,21 @@ function closeModal(id) {
 }
 /* Support Ticket */
 function submitSupport(e) {
-    e.preventDefault();
-    var n = document.getElementById('sName').value;
-    var p = document.getElementById('sPhone').value;
-    var issue = document.getElementById('sIssue').value;
-    var text = 'Support Ticket:\n\nName: ' + n + '\nPhone: ' + p + '\nIssue: ' + issue;
-    window.open('https://wa.me/8801944443844?text=' + encodeURIComponent(text), '_blank');
-    closeModal('supportModal');
-    e.target.reset();
+ e.preventDefault();
+ const form=e.currentTarget;
+ if(!form.reportValidity())return false;
+ const name=document.getElementById('sName').value.trim();
+ const phone=document.getElementById('sPhone').value.trim();
+ const code=document.getElementById('sCustomerCode').value.trim();
+ const category=document.getElementById('sCategory').value;
+ const issue=document.getElementById('sIssue').value.trim();
+ if(!/^(?:\\+?88)?01[3-9][0-9]{8}$/.test(phone)||issue.length<10){form.reportValidity();return false;}
+ const message=['JupiterBD Support Request','Name: '+name,'Mobile: '+phone,code?'Customer Code: '+code:null,'Problem: '+category,'Details: '+issue].filter(Boolean).join('\\n');
+ const link='https://wa.me/8801944443844?text='+encodeURIComponent(message);
+ const opened=window.open(link,'_blank','noopener,noreferrer');
+ if(!opened)window.location.href=link;
+ // Keep the entered details intact in case WhatsApp was not sent.
+ return false;
 }
 
 /* Bill Payment Submit */
