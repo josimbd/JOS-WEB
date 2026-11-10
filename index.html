@@ -335,11 +335,12 @@ header{background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-bottom
 </ul>
 <div class="nav-right">
 <button type="button" class="header-support" onclick="openModal('supportModal')" aria-label="Open customer support form">🛠️ Support / সাপোর্ট</button>
-<div class="lang-switch"><button data-lang="en" class="active">EN</button><button data-lang="bn">বাংলা</button></div>
+
 <a href="tel:01944443844" class="hotline">01944443844</a>
 <a href="https://erp.jupiterbd.net/" target="_blank" rel="noopener noreferrer" class="btn-outline portal-link" data-i18n="portalNav">Customer Portal</a>
 <a href="#cta" class="btn-primary" data-i18n="get">Get Connection</a>
 <button class="hamburger" id="hbg"><span></span></button>
+<div class="lang-switch"><button data-lang="en" class="active">EN</button><button data-lang="bn">বাংলা</button></div>
 </div>
 </div>
 <div class="mobile-menu" id="mm">
@@ -725,6 +726,9 @@ footer .footer-grid img[src="jupiter-logo-transparent.png"]{height:90px!importan
 @media(max-width:1180px){.nav-right .hotline{display:none}.menu{gap:9px}.nav-right .header-support{font-size:12px}}
 @media(max-width:960px){.nav-right .portal-link{display:none}.nav-right .header-support{display:none}.mobile-menu .mobile-support{display:block}}
 @media(max-width:720px){#tools{padding-top:35px;padding-bottom:44px}#tools .sec-title{margin-bottom:18px}.service-info>div{padding:16px}.service-info strong{font-size:16px}.service-info p,.service-info a{font-size:14px}}
+
+/* Keep language selection as the last action on the header right. */
+.nav-right .lang-switch{order:99;flex-shrink:0;margin-left:4px}.nav-right .header-support{order:0}.nav-right .hotline{order:1}.nav-right .portal-link{order:2}.nav-right>a[href="#cta"]{order:3}.nav-right .hamburger{order:100}
 </style>
 <script>
 function submitNewConnection(event){
