@@ -662,6 +662,30 @@ footer .footer-grid img[src="jupiter-logo-transparent.png"]{height:90px!importan
 .skip-to-content:focus{top:12px}
 :focus-visible{outline:3px solid #087fc9;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marquee{animation:none;white-space:normal}}
+
+/* Compact, readable one-page rhythm: avoid oversized empty gaps. */
+.section{padding-top:48px;padding-bottom:48px}
+.sec-title{margin-bottom:28px}
+.sec-title h2{margin-bottom:6px}
+.hero{padding-top:70px;padding-bottom:58px}
+#tools,#reviews,#offers,#packages,#bill,#referral,#faq,#contact{scroll-margin-top:90px}
+#cta{padding:8px 0 42px!important;scroll-margin-top:90px}
+#cta .cta{padding:28px 24px}
+#newConnectionForm{margin-top:16px!important;gap:10px!important}
+#newConnectionForm textarea{resize:vertical}
+@media(max-width:768px){
+ .section{padding-top:34px;padding-bottom:34px}
+ .sec-title{margin-bottom:20px}
+ .hero{padding-top:48px;padding-bottom:42px}
+ #cta{padding:4px 0 30px!important}
+ #cta .cta{padding:20px 14px}
+ #newConnectionForm{margin-top:12px!important;gap:10px!important}
+}
+@media(max-width:480px){
+ .section{padding-top:28px;padding-bottom:28px}
+ .hero{padding-top:36px;padding-bottom:32px}
+ .sec-title{margin-bottom:18px}
+}
 </style>
 <script>
 function submitNewConnection(event){
